@@ -67,4 +67,7 @@ This image ships with the official Grav CMS security rules:
 
 ## 📄 License
 
-MIT License © [Ersan Genç](https://github.com/HomelessAvatar)
+[MIT License](LICENSE) © [HomelessAvatar](https://github.com/HomelessAvatar).
+
+- [Grav CMS](https://github.com/getgrav/grav) — MIT
+- [Caddy](https://github.com/caddyserver/caddy) — Apache-2.0
