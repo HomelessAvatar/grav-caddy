@@ -97,6 +97,28 @@ jobs:
             type=sha
 
       - name: Build and push Docker image
+        id: build_push
+        continue-on-error: true
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            GRAV_VERSION=${{ steps.grav_version.outputs.version }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Wait before retry (GHCR transient error)
+        if: steps.build_push.outcome == 'failure'
+        run: |
+          echo "Initial build/push failed; waiting 15s before retrying..."
+          sleep 15
+
+      - name: Retry build and push Docker image
+        if: steps.build_push.outcome == 'failure'
         uses: docker/build-push-action@v7
         with:
           context: .
