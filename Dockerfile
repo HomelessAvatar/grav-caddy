@@ -61,7 +61,7 @@ RUN chmod +x /entrypoint.sh && \
     mkdir -p /var/www/html /etc/caddy /var/log/caddy && \
     chown -R www-data:www-data /var/www/html /var/log/caddy
 
-ARG GRAV_VERSION=2.2.49
+ARG GRAV_VERSION=2.2.50
 ENV GRAV_VERSION=${GRAV_VERSION}
 
 WORKDIR /var/www/html
